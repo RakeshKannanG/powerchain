@@ -24,7 +24,8 @@ interface TransactionData {
 }
 
 async function fetchAllData(): Promise<TransactionData[]> {
-    const url = "https://decentralized-power-tracker.onrender.com";
+    const config = useRuntimeConfig();
+    const url = config.public.apiBase;
     console.log("Fetching all data");
     const res = await fetch(`${url}/power-data/`);
     const data: any = await res.json();
